@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O Jogo do Igor - Versão Estendida</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background-color: black;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    .scene { display: none; margin-top: 20px; }
+    .visible { display: block; }
+    button {
+      background: darkred; color: white;
+      border: none; padding: 12px 20px;
+      margin: 10px; font-size: 16px; cursor: pointer;
+    }
+    button:hover { background: red; }
+    .pista {
+      display: block; margin: 15px auto;
+      padding: 10px; width: 220px;
+      border: 1px solid white; cursor: pointer; background: #111;
+    }
+    .pista:hover { background: #222; }
+    blockquote {
+      border-left: 3px solid red; padding-left: 10px;
+      margin: 20px; font-style: italic;
+    }
+    h1 { color: red; text-shadow: 0 0 20px red; animation: piscar 1s infinite alternate; }
+    @keyframes piscar { from {opacity: 1;} to {opacity: 0.5;} }
+  </style>
+</head>
+<body>
+
+<!-- INICIO -->
+<div id="inicio" class="scene visible">
+  <h1>O Jogo do Igor</h1>
+  <p>Andreza... você está pronta para jogar comigo?</p>
+  <button onclick="iniciarJogo()">Começar o Jogo</button>
+</div>
+
+<!-- CAP 1: Mansão -->
+<div id="cap1" class="scene">
+  <h2>Mansão de Eduardo Viana</h2>
+  <p>Eduardo está morto. Uma rosa queimada está no peito dele.<br>
+  Você sente que Igor quer que você siga suas pistas.</p>
+  <button class="pista" onclick="msg('p1','A carta diz: ELE MERECEU')">Carta estranha</button>
+  <button class="pista" onclick="msg('p1','Pegadas borradas... falsas')">Pegadas</button>
+  <button class="pista" onclick="msg('p1','O piano toca sozinho... marca de Igor')">Piano</button>
+  <p id="p1"></p>
+  <button onclick="mostrar('cap1','cap2')">Seguir pista para o hotel abandonado</button>
+</div>
+
+<!-- CAP 2: Hotel -->
+<div id="cap2" class="scene">
+  <h2>Hotel Abandonado</h2>
+  <p>A porta tranca atrás de você. Igor sussurra:<br>
+  <i>"Encontre a saída... se conseguir."</i></p>
+  <button class="pista" onclick="msg('p2','Espelho: O CORPO NÃO ESTÁ AQUI')">Espelho quebrado</button>
+  <button class="pista" onclick="msg('p2','Caixa de música toca 3 notas... dentro, metade de uma chave')">Caixa de música</button>
+  <button class="pista" onclick="msg('p2','Celular 5% toca: Olhe acima de você')">Celular</button>
+  <p id="p2"></p>
+  <h3>Uma grelha trancada com código de 4 dígitos</h3>
+  <input type="text" id="codigo1" maxlength="4">
+  <button onclick="checkCode('codigo1','7352','cap2','cap3')">Abrir</button>
+  <p id="erro1"></p>
+</div>
+
+<!-- CAP 3: Assassinato do Ex -->
+<div id="cap3" class="scene">
+  <h2>O Ex-Namorado</h2>
+  <p>Seu celular vibra. Vídeo de Igor:</p>
+  <blockquote>"Você me trocou por ele. Agora ele vai sentir o que eu senti."</blockquote>
+  <p>Horas depois, ele é encontrado morto no parque.<br>
+  Uma rosa queimada está presa ao peito dele com uma faca.</p>
+  <p>No cabo da faca há uma mensagem cifrada: ROT3.</p>
+  <input type="text" id="codigo2" maxlength="5" placeholder="Decifre a palavra">
+  <button onclick="checkCode('codigo2','IGOR','cap3','cap4')">Decifrar</button>
+  <p id="erro2"></p>
+</div>
+
+<!-- CAP 4: Escola Antiga -->
+<div id="cap4" class="scene">
+  <h2>Escola Antiga</h2>
+  <p>As paredes têm frases da infância de Igor:<br>
+  <i>"Só queria que ela me visse"</i></p>
+  <p>3 salas trancadas. Ordem certa abre o porão.</p>
+  <p>Dica: Olhe os horários das aulas riscados no quadro</p>
+  <button onclick="escolherSala(1)">Sala 1</button>
+  <button onclick="escolherSala(2)">Sala 2</button>
+  <button onclick="escolherSala(3)">Sala 3</button>
+  <p id="msgSala"></p>
+</div>
+
+<!-- CAP 5: Labirinto Subterrâneo -->
+<div id="cap5" class="scene">
+  <h2>Labirinto Subterrâneo</h2>
+  <p>Risos ecoam. Todas portas são iguais.<br>
+  Siga o som da caixa de música...</p>
+  <button onclick="labirinto(1)">Porta 1</button>
+  <button onclick="labirinto(2)">Porta 2</button>
+  <button onclick="labirinto(3)">Porta 3</button>
+  <p id="msgLab"></p>
+</div>
+
+<!-- CAP 6: Confronto Final -->
+<div id="cap6" class="scene">
+  <h2>Casa de Igor</h2>
+  <p>Você encontra o diário dele:</p>
+  <blockquote>"Sempre foi você, Andreza.  
+  Agora, escolha como termina nossa história."</blockquote>
+  <button onclick="finalGame('fuga')">Fugir</button>
+  <button onclick="finalGame('confronto')">Confrontar Igor</button>
+  <button onclick="finalGame('secreto')">Jogar o jogo dele</button>
+</div>
+
+<!-- FINAIS -->
+<div id="finalFuga" class="scene">
+  <h2>Final: A Fuga</h2>
+  <p>Andreza foge, mas ouve Igor:<br><i>"Você nunca vai escapar de mim."</i></p>
+</div>
+<div id="finalConfronto" class="scene">
+  <h2>Final: O Confronto</h2>
+  <p>Ela encara Igor. Silêncio... e o jogo termina em suspense.</p>
+</div>
+<div id="finalSecreto" class="scene">
+  <h2>Final Secreto</h2>
+  <p>Andreza arma uma emboscada e captura Igor.<br>
+  A polícia chega. O jogo dele acabou.</p>
+</div>
+
+<script>
+  function iniciarJogo(){ mostrar('inicio','cap1'); }
+  function mostrar(atual,proximo){
+    document.getElementById(atual).classList.remove('visible');
+    document.getElementById(proximo).classList.add('visible');
+  }
+  function msg(id,texto){ document.getElementById(id).innerText = texto; }
+
+  // Códigos
+  function checkCode(input,correto,atual,proximo){
+    let val = document.getElementById(input).value.toUpperCase();
+    if(val===correto){ mostrar(atual,proximo); }
+    else{ document.getElementById('erro'+input.slice(-1)).innerText = 'Código incorreto!'; }
+  }
+
+  // Cap4 lógica
+  let seq = [], seqCorreta=[2,1,3];
+  function escolherSala(num){
+    seq.push(num);
+    if(seq.length===3){
+      if(JSON.stringify(seq)===JSON.stringify(seqCorreta)){
+        mostrar('cap4','cap5');
+      }else{
+        document.getElementById('msgSala').innerText='Ordem errada! Comece de novo.';
+        seq=[];
+      }
+    }
+  }
+
+  // Labirinto
+  function labirinto(porta){
+    if(porta===2){
+      mostrar('cap5','cap6');
+    }else{
+      document.getElementById('msgLab').innerText='Porta errada! Você voltou ao início.';
+    }
+  }
+
+  // Finais
+  function finalGame(tipo){
+    mostrar('cap6','final'+tipo.charAt(0).toUpperCase()+tipo.slice(1));
+  }
+</script>
+
+</body>
+</html>
+
